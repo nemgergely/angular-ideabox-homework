@@ -14,16 +14,16 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'lesson-8' title`, () => {
+  it(`should have the 'angular-ideabox-homework' title`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('lesson-8');
+    expect(app.title).toEqual('angular-ideabox-homework');
   });
 
   it('should render title', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, lesson-8');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, angular-ideabox-homework');
   });
 });

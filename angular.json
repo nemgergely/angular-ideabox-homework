@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "lesson-8": {
+    "angular-ideabox-homework": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/lesson-8",
+            "outputPath": "dist/angular-ideabox-homework",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -72,10 +72,10 @@
           },
           "configurations": {
             "production": {
-              "buildTarget": "lesson-8:build:production"
+              "buildTarget": "angular-ideabox-homework:build:production"
             },
             "development": {
-              "buildTarget": "lesson-8:build:development"
+              "buildTarget": "angular-ideabox-homework:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -83,7 +83,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "buildTarget": "lesson-8:build"
+            "buildTarget": "angular-ideabox-homework:build"
           }
         },
         "test": {
@@ -121,6 +121,7 @@
   "cli": {
     "schematicCollections": [
       "@angular-eslint/schematics"
-    ]
+    ],
+    "analytics": false
   }
 }

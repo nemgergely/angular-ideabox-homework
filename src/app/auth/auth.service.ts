@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { User } from './models/user.model';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
-import { filter, map, tap } from 'rxjs/operators';
+import { filter, map, switchMap, tap } from 'rxjs/operators';
 import { Router } from '@angular/router';
 
 @Injectable({
@@ -60,6 +60,17 @@ export class AuthService {
         this.router.navigate(['/login']);
       })
     )
+  }
+
+  registration(email: string, password: string) {
+    return this.http.post<User>(`${this.BASE_URL}/registration`, {
+      email, 
+      password
+    })
+    .pipe(
+      switchMap(() => this.login(email, password)), 
+      tap(() => this.router.navigate(['/']))
+    );
   }
 
   sessionInfo() {
